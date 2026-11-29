@@ -255,3 +255,19 @@ Per-agent setup, upgrading and config: [docs/usage.md](docs/usage.md).
 </p>
 
 <p align="center"><sub><a href="LICENSE">MIT</a> · <a href="CONTRIBUTING.md">Contributing</a> · Began as a merge of <a href="https://github.com/JuliusBrussee/caveman">caveman</a> and <a href="https://github.com/DietrichGebert/ponytail">ponytail</a> (<a href="NOTICE">notices</a>) · Command filters follow <a href="https://github.com/rtk-ai/rtk">RTK</a>'s design</sub></p>
+
+
+## API Design Principles
+
+These principles guide every Chisle API change.
+
+1. **RESTful URLs** — nouns for resources, HTTP verbs for actions
+2. **JSON by default** — no XML; use problem+json for errors
+3. **Filter, sort, paginate** — every list endpoint supports `?filter=`, `?sort=`, `?limit=`
+4. **Stateless** — no server-side sessions; tokens only
+5. **Idempotent writes** — `PUT` / `DELETE` safe to retry; `POST` uses `Idempotency-Key`
+6. **Version in path** — `/api/v1/items`, `/api/v2/items` (no query-param versioning)
+7. **Rate limit everything** — public endpoints get capped; retry with backoff
+8. **Deprecate gracefully** — add `Sunset` header, support at least one minor release
+
+Violation? Open a PR review comment.
